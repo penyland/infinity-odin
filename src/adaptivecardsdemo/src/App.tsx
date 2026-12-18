@@ -40,7 +40,7 @@ function getStreamConfig() {
   const baseUrl = import.meta.env.VITE_API_BASE_URL
   if (!baseUrl) return { error: 'Set VITE_API_BASE_URL to the API base URL.' }
   try {
-    const url = new URL('/teams/pullrequests', baseUrl)
+    const url = new URL('/teams/pullrequests/subscribe', baseUrl)
     if (!['http:', 'https:'].includes(url.protocol)) {
       throw new Error('The API URL must use HTTP or HTTPS.')
     }

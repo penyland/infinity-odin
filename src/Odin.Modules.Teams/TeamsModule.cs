@@ -28,7 +28,7 @@ internal class TeamsModule : WebFeatureModule
     {
         var group = app.MapGroup("/teams").WithTags("Teams");
 
-        group.MapGet("/pullrequests", async (PullRequestStatusStreamService streamService, HttpContext httpContext) =>
+        group.MapGet("/pullrequests/subscribe", async (PullRequestStatusStreamService streamService, HttpContext httpContext) =>
         {
             var subscriberId = Guid.NewGuid();
             var reader = streamService.Subscribe(subscriberId);
